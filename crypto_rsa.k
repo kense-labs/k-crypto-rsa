@@ -33,7 +33,7 @@ fn verify_rsa(key: const PublicKey&, algorithm: const u8[:], message: const u8[:
     if algorithm != "RS256" && algorithm != "PS256" { return 2; }
     if signature.len != key.n.n * 4 { return 3; }
     let x = modular::load(signature); if modular::cmp(x, key.n.modulus, key.n.n) >= 0 { return 3; }
-    let base = modular::enter(key.n, x); let v = modular::power(key.n, base, modular::small(key.exponent), 32);
+    let base = modular::enter(key.n, x); let exp = modular::small(key.exponent); let v = modular::power(key.n, base, exp, 32);
     var em: u8[512] = [0; 512]; let normal = modular::leave(key.n, v); modular::store(normal, em[0..signature.len]);
     let hash = digest_sha2::sha256(message);
     let ok = if algorithm == "RS256" { pkcs(em[0..signature.len], hash) } else { pss(em[0..signature.len], hash) };

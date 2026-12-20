@@ -37,7 +37,7 @@ fn enter(f: const Field&, x: const Num&) -> Num {
 fn field(modulus: const u8[:]) -> Field {
     let m = load(modulus); var inv: u64 = 1; for j in 5 { inv *= 2 - m.w[0] * inv; }
     var f = Field { n: modulus.len / 4, modulus: m, inv: (0 - inv) & MASK, one: Num { .. } };
-    f.one = enter(f, small(1)); return f;
+    let one = small(1); f.one = enter(f, one); return f;
 }
 // Montgomery product, followed by one conditional subtraction.
 fn mul(f: const Field&, a: const Num&, b: const Num&) -> Num {
@@ -55,7 +55,7 @@ fn mul(f: const Field&, a: const Num&, b: const Num&) -> Num {
     var z = Num { .. }; for i in n { z.w[i] = t[n + i]; }
     if t[n + n] != 0 || cmp(z, f.modulus, n) >= 0 { return sub_raw(z, f.modulus, n); } return z;
 }
-fn leave(f: const Field&, a: const Num&) -> Num { return mul(f, a, small(1)); }
+fn leave(f: const Field&, a: const Num&) -> Num { let one = small(1); return mul(f, a, one); }
 fn bit(a: const Num&, pos: i64) -> bool { return ((a.w[pos / 32] >> (pos % 32)) & 1) != 0; }
 fn power(f: const Field&, base: const Num&, exponent: const Num&, bits: i64) -> Num {
     var v = f.one; var i = bits; while i > 0 { i -= 1; v = mul(f, v, v); if bit(exponent, i) { v = mul(f, v, base); } } return v;

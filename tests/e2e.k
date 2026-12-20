@@ -7,6 +7,8 @@ fn main() {
         for alg, j in ["RS256", "PS256"] {
             let sig = signatures[2 * i + j]; assert(crypto_rsa::verify_rsa(key, alg, "K 茶", sig) == 0);
             assert(crypto_rsa::verify_rsa(key, alg, "K 水", sig) == 4);
+            var long_msg = str(""); for k in 120 { long_msg.push(97); }
+            assert(crypto_rsa::verify_rsa(key, alg, long_msg, sig) == 4);
             assert(crypto_rsa::verify_rsa(key, alg, "K 茶", modulus) == 3);
             assert(crypto_rsa::init(key, modulus, 2) == 1 && crypto_rsa::verify_rsa(key, alg, "K 茶", sig) == 0);
         }

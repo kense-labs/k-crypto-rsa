@@ -1,6 +1,6 @@
 package {
     name = "crypto_rsa"
-    version = "0.2.0"
+    version = "0.2.1"
     license = "MIT"
     edition = "2026"
     description = "K0331 K 公钥服务适配 (数据格式与安全 / 密码服务)"
